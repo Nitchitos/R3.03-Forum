@@ -1,15 +1,17 @@
 package com.basespringboot.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-import com.basespringboot.entity.*;
 import java.util.List;
+import com.basespringboot.entity.Reply;
 
-@Repository 
 public interface ReplyRepository extends JpaRepository<Reply, Long> {
-    // WHERE reply_id = ?
-    List<Reply> findByReplyId(Long reply_id);
 
-    // WHERE reply_content = ?
-    List<Reply> findByPostContent(String reply_content);
+    // All replies to a post
+    List<Reply> findByPostId(Long postId);
+
+    // Search in the reply's own text
+    List<Reply> findByContentContainingIgnoreCase(String text);
+
+    // Number of replies of a post
+    long countByPostId(Long postId);
 }
