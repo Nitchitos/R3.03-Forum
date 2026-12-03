@@ -25,11 +25,6 @@ public class PostService {
         return postRepository.findAll(pageable);
     }
 
-    // Search by title
-    public Page<Post> search(String text, Pageable pageable) {
-        return postRepository.findByTitleContainingIgnoreCase(text, pageable);
-    }
-
     // Read single
     public Post findById(Long id) {
         return postRepository.findById(id)
