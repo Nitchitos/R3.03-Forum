@@ -1,11 +1,16 @@
 package com.basespringboot.repository;
 
-import com.basespringboot.entity.*;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-@Repository 
+import com.basespringboot.entity.Post;
+
 public interface PostRepository extends JpaRepository<Post, Long> {
-    // Checks if a post with the same title already exists
+
+    // Search in the title (paginated)
+    Page<Post> findByTitleContainingIgnoreCase(String text, Pageable pageable);
+
+    // Duplicate check before creating
     boolean existsByTitle(String title);
 }
