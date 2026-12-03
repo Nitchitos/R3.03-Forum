@@ -5,12 +5,11 @@ import java.util.List;
 import com.basespringboot.entity.Reply;
 
 public interface ReplyRepository extends JpaRepository<Reply, Long> {
-
     // All replies to a post
     List<Reply> findByPostId(Long postId);
 
     // Search in the reply's own text
-    List<Reply> findByContentContainingIgnoreCase(String text);
+    List<Reply> findByReplyContainingIgnoreCase(String text);
 
     // Number of replies of a post
     long countByPostId(Long postId);

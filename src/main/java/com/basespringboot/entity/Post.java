@@ -21,16 +21,16 @@ public class Post {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "post_id")
-    private Long id;
+    @Column(name = "PostId")
+    private Long PostId;
 
     @NotBlank
-    @Column(name = "post_title")
-    private String title;
+    @Column(name = "PostTitle")
+    private String PostTitle;
 
-    @Column(name = "post_desc")
-    private String description;
+    @Column(name = "PostDesc")
+    private String PostDesc;
 
-    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Reply> replies = new ArrayList<>();
+    @OneToMany(mappedBy = "Post", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Reply> Replies = new ArrayList<>();
 }

@@ -46,7 +46,7 @@ public class PostController {
     @PostMapping
     public ResponseEntity<PostResponse> create(@Valid @RequestBody PostRequest request) {
         Post created = service.create(request);
-        URI location = URI.create("/api/posts/" + created.getId());
+        URI location = URI.create("/api/posts/" + created.getPostId());
         return ResponseEntity.created(location).body(toResponse(created));
     }
 
@@ -62,6 +62,6 @@ public class PostController {
     }
 
     private PostResponse toResponse(Post post) {
-        return new PostResponse(post.getId(), post.getTitle(), post.getDescription());
+        return new PostResponse(post.getPostId(), post.getPostTitle(), post.getPostDesc());
     }
 }

@@ -50,7 +50,7 @@ public class ReplyController {
     @PostMapping
     public ResponseEntity<ReplyResponse> create(@Valid @RequestBody ReplyRequest request) {
         Reply created = service.create(request);
-        URI location = URI.create("/api/replies/" + created.getReply_id());
+        URI location = URI.create("/api/replies/" + created.getReplyId());
         return ResponseEntity.created(location).body(toResponse(created));
     }
 
@@ -66,6 +66,6 @@ public class ReplyController {
     }
 
     private ReplyResponse toResponse(Reply reply) {
-        return new ReplyResponse(reply.getReply_id(), reply.getReply_content(), reply.getPost().getId());
+        return new ReplyResponse(reply.getReplyId(), reply.getReplyContent(), reply.getPostId().getPostId());
     }
 }

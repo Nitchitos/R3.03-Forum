@@ -40,8 +40,8 @@ public class PostService {
     @Transactional
     public Post create(PostRequest request) {
         Post post = new Post();
-        post.setTitle(request.title());
-        post.setDescription(request.description());
+        post.setPostTitle(request.title());
+        post.setPostDesc(request.description());
         return postRepository.save(post);
     }
 
@@ -49,8 +49,8 @@ public class PostService {
     @Transactional
     public Post update(Long id, PostRequest request) {
         Post post = findById(id);
-        post.setTitle(request.title());
-        post.setDescription(request.description());
+        post.setPostTitle(request.title());
+        post.setPostDesc(request.description());
         return post;   // dirty checking sends the UPDATE at commit
     }
 

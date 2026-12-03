@@ -47,8 +47,8 @@ public class ReplyService {
                 .orElseThrow(() -> new ResourceNotFoundException("Post Missing : " + request.PostId()));
 
         Reply reply = new Reply();
-        reply.setReply_content(request.Reply_content());
-        reply.setPost(post);
+        reply.setReplyContent(request.Reply_content());
+        reply.setPostId(post);
         return replyRepository.save(reply);
     }
 
@@ -56,7 +56,7 @@ public class ReplyService {
     @Transactional
     public Reply update(Long id, ReplyRequest request) {
         Reply reply = findById(id);
-        reply.setReply_content(request.Reply_content()); 
+        reply.setReplyContent(request.Reply_content()); 
         return reply;
     }
 

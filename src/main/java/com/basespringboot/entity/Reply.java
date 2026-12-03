@@ -18,15 +18,15 @@ import lombok.Setter;
 public class Reply {
     @Id // Primary Key
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto Increment
-    @Column(name = "reply_id") // Column name
-    private Long reply_id;
+    @Column(name = "ReplyId") // Column name
+    private Long ReplyId;
     
 
     @NotBlank // Not Null
-    @Column(name = "reply_content") // Column name
-    private String reply_content;
+    @Column(name = "ReplyContent") // Column name
+    private String ReplyContent;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "post_id")   // Foreign Key
-    private Post post;
+    @JoinColumn(name = "PostId")   // Foreign Key
+    private Post PostId;
 }
