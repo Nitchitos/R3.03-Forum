@@ -23,7 +23,7 @@ public class AppUser {
     private String username;
 
     @Column(nullable = false)
-    private String password;   // hash BCrypt uniquement
+    private String password;   
 
     @Column(nullable = false)
     private String role = "USER";
