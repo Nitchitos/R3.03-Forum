@@ -66,6 +66,6 @@ public class ReplyController {
     }
 
     private ReplyResponse toResponse(Reply reply) {
-        return new ReplyResponse(reply.getReplyId(), reply.getReplyContent(), reply.getPostId().getPostId());
+        return new ReplyResponse(reply.getReplyId(), reply.getReplyContent(), reply.getPost().getPostId());
     }
 }

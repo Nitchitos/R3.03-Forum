@@ -28,5 +28,5 @@ public class Reply {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "PostId")   // Foreign Key
-    private Post PostId;
+    private Post Post;
 }

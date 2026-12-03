@@ -48,7 +48,7 @@ public class ReplyService {
 
         Reply reply = new Reply();
         reply.setReplyContent(request.Reply_content());
-        reply.setPostId(post);
+        reply.setPost(post);
         return replyRepository.save(reply);
     }
 
