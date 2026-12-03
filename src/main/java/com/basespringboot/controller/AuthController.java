@@ -48,7 +48,7 @@ public class AuthController {
         }
         AppUser user = new AppUser();
         user.setUsername(request.username());
-        user.setPassword(passwordEncoder.encode(request.password()));   // hash BCrypt
+        user.setPassword(passwordEncoder.encode(request.password()));   
         repository.save(user);
 
         return new AuthResponse(jwtService.generateToken(user.getUsername(), user.getRole()));
@@ -56,7 +56,6 @@ public class AuthController {
 
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest request) {
-        // Lance BadCredentialsException si les identifiants sont faux
         authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(request.username(), request.password()));
 
@@ -64,7 +63,6 @@ public class AuthController {
         return new AuthResponse(jwtService.generateToken(user.getUsername(), user.getRole()));
     }
 
-    // Exemple de route protégée : renvoie l'utilisateur lu dans le token
     @GetMapping("/me")
     public String me(@AuthenticationPrincipal Jwt jwt) {
         return jwt.getSubject();
