@@ -6,7 +6,7 @@ import com.basespringboot.entity.Reply;
 
 public interface ReplyRepository extends JpaRepository<Reply, Long> {
     // All replies to a post
-    List<Reply> findByPostId(Long postId);
+    List<Reply> findByPost_PostId(Long postId);
 
     // Search in the reply's own text
     List<Reply> findByReplyContainingIgnoreCase(String text);
