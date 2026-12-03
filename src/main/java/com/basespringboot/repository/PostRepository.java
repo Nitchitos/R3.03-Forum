@@ -12,5 +12,5 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     Page<Post> findByTitleContainingIgnoreCase(String text, Pageable pageable);
 
     // Duplicate check before creating
-    boolean existsByTitle(String title);
+    boolean existsByTitle(String PostTitle);
 }
