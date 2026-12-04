@@ -9,14 +9,13 @@ import org.springframework.stereotype.Service;
 import com.basespringboot.entity.AppUser;
 import com.basespringboot.repository.AppUserRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {
 
     private final AppUserRepository repository;
-
-    public CustomUserDetailsService(AppUserRepository repository) {
-        this.repository = repository;
-    }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -25,7 +24,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         return User.withUsername(user.getUsername())
                 .password(user.getPassword())
-                .roles(user.getRole())  
+                .roles(user.getRole())
                 .build();
     }
 }

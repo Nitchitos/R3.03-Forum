@@ -1,71 +1,75 @@
 package com.basespringboot.service;
 
 import java.util.List;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.basespringboot.dto.ReplyRequest;
+import com.basespringboot.dto.ReplyResponse;
 import com.basespringboot.entity.Post;
 import com.basespringboot.entity.Reply;
 import com.basespringboot.exception.ResourceNotFoundException;
-import com.basespringboot.repository.*;
-import jakarta.transaction.Transactional;
+import com.basespringboot.repository.PostRepository;
+import com.basespringboot.repository.ReplyRepository;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
-@Transactional
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class ReplyService {
+
     private final ReplyRepository replyRepository;
     private final PostRepository postRepository;
 
-    public ReplyService(ReplyRepository replyRepository, PostRepository postRepository) {
-        this.postRepository = postRepository;
-        this.replyRepository = replyRepository;
-    }
-
     // Read All
-    public List<Reply> findAll() {
-        return replyRepository.findAll();
+    public List<ReplyResponse> findAll() {
+        return replyRepository.findAll().stream().map(ReplyResponse::from).toList();
     }
 
     // Read Single
-    public Reply findById(Long id) {
-        return replyRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Reply Missing : "));
+    public ReplyResponse findById(Long id) {
+        return ReplyResponse.from(getReply(id));
     }
 
     // Read By Post
-    public List<Reply> findByPost(Long postId) {
+    public List<ReplyResponse> findByPost(Long postId) {
         if (!postRepository.existsById(postId)) {
             throw new ResourceNotFoundException("Post Missing : " + postId);
         }
-        return replyRepository.findByPostId(postId);
+        return replyRepository.findByPost_PostId(postId).stream().map(ReplyResponse::from).toList();
     }
 
-
+    // Create
     @Transactional
-    public Reply create(ReplyRequest request) {
+    public ReplyResponse create(ReplyRequest request) {
         Post post = postRepository.findById(request.PostId())
                 .orElseThrow(() -> new ResourceNotFoundException("Post Missing : " + request.PostId()));
 
-        Reply reply = new Reply();
-        reply.setReplyContent(request.Reply_content());
-        reply.setPost(post);
-        return replyRepository.save(reply);
+        Reply reply = new Reply(null, request.Reply_content(), post);
+        return ReplyResponse.from(replyRepository.save(reply));
     }
 
-    // UPDATE
+    // Update
     @Transactional
-    public Reply update(Long id, ReplyRequest request) {
-        Reply reply = findById(id);
-        reply.setReplyContent(request.Reply_content()); 
-        return reply;
+    public ReplyResponse update(Long id, ReplyRequest request) {
+        Reply reply = getReply(id);
+        reply.setReplyContent(request.Reply_content());
+        return ReplyResponse.from(reply);
     }
 
-    // DELETE
+    // Delete
     @Transactional
     public void delete(Long id) {
         if (!replyRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Reply introuvable : " + id);
+            throw new ResourceNotFoundException("Reply Missing : " + id);
         }
         replyRepository.deleteById(id);
+    }
+
+    private Reply getReply(Long id) {
+        return replyRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Reply Missing : " + id));
     }
 }

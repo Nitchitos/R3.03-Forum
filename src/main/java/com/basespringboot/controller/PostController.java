@@ -18,50 +18,42 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.basespringboot.dto.PostRequest;
 import com.basespringboot.dto.PostResponse;
-import com.basespringboot.entity.Post;
 import com.basespringboot.service.PostService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/posts")
+@RequiredArgsConstructor
 public class PostController {
 
     private final PostService service;
 
-    public PostController(PostService service) {
-        this.service = service;
-    }
-
     @GetMapping
     public Page<PostResponse> findAll(Pageable pageable) {
-        return service.findAll(pageable).map(this::toResponse);
+        return service.findAll(pageable);
     }
 
     @GetMapping("/{id}")
     public PostResponse findById(@PathVariable Long id) {
-        return toResponse(service.findById(id));
+        return service.findById(id);
     }
 
     @PostMapping
     public ResponseEntity<PostResponse> create(@Valid @RequestBody PostRequest request) {
-        Post created = service.create(request);
-        URI location = URI.create("/api/posts/" + created.getPostId());
-        return ResponseEntity.created(location).body(toResponse(created));
+        PostResponse created = service.create(request);
+        return ResponseEntity.created(URI.create("/api/posts/" + created.id())).body(created);
     }
 
     @PutMapping("/{id}")
     public PostResponse update(@PathVariable Long id, @Valid @RequestBody PostRequest request) {
-        return toResponse(service.update(id, request));
+        return service.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         service.delete(id);
-    }
-
-    private PostResponse toResponse(Post post) {
-        return new PostResponse(post.getPostId(), post.getPostTitle(), post.getPostDesc());
     }
 }

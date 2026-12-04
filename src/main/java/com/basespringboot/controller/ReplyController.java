@@ -17,55 +17,47 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.basespringboot.dto.ReplyRequest;
 import com.basespringboot.dto.ReplyResponse;
-import com.basespringboot.entity.Reply;
 import com.basespringboot.service.ReplyService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/replies")
+@RequiredArgsConstructor
 public class ReplyController {
 
     private final ReplyService service;
 
-    public ReplyController(ReplyService service) {
-        this.service = service;
-    }
-
     @GetMapping
     public List<ReplyResponse> findAll() {
-        return service.findAll().stream().map(this::toResponse).toList();
+        return service.findAll();
     }
 
     @GetMapping("/{id}")
     public ReplyResponse findById(@PathVariable Long id) {
-        return toResponse(service.findById(id));
+        return service.findById(id);
     }
 
     @GetMapping("/post/{postId}")
     public List<ReplyResponse> findByPost(@PathVariable Long postId) {
-        return service.findByPost(postId).stream().map(this::toResponse).toList();
+        return service.findByPost(postId);
     }
 
     @PostMapping
     public ResponseEntity<ReplyResponse> create(@Valid @RequestBody ReplyRequest request) {
-        Reply created = service.create(request);
-        URI location = URI.create("/api/replies/" + created.getReplyId());
-        return ResponseEntity.created(location).body(toResponse(created));
+        ReplyResponse created = service.create(request);
+        return ResponseEntity.created(URI.create("/api/replies/" + created.id())).body(created);
     }
 
     @PutMapping("/{id}")
     public ReplyResponse update(@PathVariable Long id, @Valid @RequestBody ReplyRequest request) {
-        return toResponse(service.update(id, request));
+        return service.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         service.delete(id);
-    }
-
-    private ReplyResponse toResponse(Reply reply) {
-        return new ReplyResponse(reply.getReplyId(), reply.getReplyContent(), reply.getPost().getPostId());
     }
 }

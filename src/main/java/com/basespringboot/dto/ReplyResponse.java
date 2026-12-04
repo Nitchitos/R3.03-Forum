@@ -1,3 +1,10 @@
 package com.basespringboot.dto;
 
-public record ReplyResponse(Long id, String content, Long postId) {}
+import com.basespringboot.entity.Reply;
+
+public record ReplyResponse(Long id, String content, Long postId) {
+
+    public static ReplyResponse from(Reply reply) {
+        return new ReplyResponse(reply.getReplyId(), reply.getReplyContent(), reply.getPost().getPostId());
+    }
+}
