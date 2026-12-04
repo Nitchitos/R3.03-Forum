@@ -19,3 +19,8 @@ spring:
       hibernate:
         format_sql: true
     open-in-view: false
+
+app:
+  jwt:
+    secret: "lovE7vDKdHgWtcE5XzdnCUirak52qtKnWD4lihsH70I="
+    expiration-ms: 3600000
